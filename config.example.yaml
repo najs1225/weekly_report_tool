@@ -1,0 +1,47 @@
+report:
+  template_path: "/absolute/path/to/template.docx"
+  output_dir: "/absolute/path/to/output"
+  output_name_pattern: "주간 업무 보고_작성자_{date}.docx"
+  timezone: "Asia/Seoul"
+  title_prefix: "주간 업무 보고"
+  owner_tag: "(작성자명)"
+  team_line: "팀명 : 팀명입력   직위 : 직위입력       성명 : 이름입력"
+  table_index: 0
+  this_week_cell:
+    row: 3
+    col: 2
+  next_week_cell:
+    row: 3
+    col: 3
+
+collect:
+  include_merges: false
+  branch: "HEAD"
+  authors:
+    names: ["your-git-name"]
+    emails: ["your-email@example.com"]
+
+summarize:
+  max_items_per_project: 8
+  status_keywords:
+    done: ["완료", "done", "fixed", "resolved", "merged", "배포", "반영"]
+    in_progress: ["진행중", "진행 중", "wip", "작업중", "ongoing", "draft"]
+
+llm:
+  enabled: false
+  api_key_env: "OPENAI_API_KEY"
+  base_url: "https://api.openai.com/v1/chat/completions"
+  model: "gpt-4o-mini"
+  temperature: 0.2
+  timeout_sec: 60
+
+projects:
+  - name: "제품A / 백엔드"
+    repos:
+      - name: "service-a"
+        path: "/absolute/path/to/service-a"
+
+  - name: "제품A / 프론트"
+    repos:
+      - name: "frontend-a"
+        path: "/absolute/path/to/frontend-a"
